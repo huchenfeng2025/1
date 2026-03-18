@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>爱心表白</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    text-align: center;
+    color: white;
+    font-family: Arial;
+}
+
+/* 输入区域 */
+.box {
+    position: absolute;
+    top: 20px;
+    width: 100%;
+}
+
+input {
+    padding: 10px;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* 中间文字 */
+.message {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    font-size: 30px;
+}
+
+/* 飘动爱心 */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(100vh);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <input type="text" id="name" placeholder="输入名字">
+    <button onclick="showLove()">表白</button>
+</div>
+
+<div class="message" id="msg">❤️ 等待你的名字 ❤️</div>
+
+<script>
+
+/* 生成飘动爱心 */
+function createHearts() {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 30 + 20 + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHearts, 200);
+
+/* 点击出现爱心 */
+document.addEventListener("click", function(e) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "absolute";
+    heart.style.left = e.clientX + "px";
+    heart.style.top = e.clientY + "px";
+    heart.style.fontSize = "30px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 1000);
+});
+
+/* 表白功能 */
+function showLove() {
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+        alert("请输入名字！");
+        return;
+    }
+
+    document.getElementById("msg").innerHTML =
+        "❤️ " + name + " 我喜欢你 ❤️";
+}
+
+</script>
+
+</body>
+</html>
